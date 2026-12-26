@@ -1,0 +1,98 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Monthly Summary</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Expense Tracker</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="monthly-summary.html" class="active"><span>▤</span> Monthly Summary</a>
+            <a href="analytics.html"><span>▥</span> Analytics</a>
+            <a href="budget.html"><span>₹</span> Monthly Budget</a>
+            <a href="add-transaction.html"><span>＋</span> Add Transaction</a>
+            <a href="transactions.html"><span>☷</span> Transaction History</a>
+            <a href="search.html"><span>⌕</span> Search & Filter</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <span class="user-icon">👤</span>
+                <span id="sidebarUserName">User</span>
+            </div>
+
+            <button id="sidebarLogout" type="button">↪ Logout</button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <h1>Monthly Summary</h1>
+            <p>Review your income, expenses and savings month by month.</p>
+        </header>
+
+        <div class="container">
+
+            <section class="monthly-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Monthly Financial Overview</h2>
+                        <p>Choose a month to view your financial details.</p>
+                    </div>
+
+                    <div class="month-selector">
+                        <label for="selectedMonth">Select Month</label>
+                        <input type="month" id="selectedMonth">
+                    </div>
+                </div>
+
+                <div class="monthly-cards">
+
+                    <div class="monthly-card">
+                        <h3>Monthly Income</h3>
+                        <h2 id="monthlyIncome">₹0.00</h2>
+                    </div>
+
+                    <div class="monthly-card">
+                        <h3>Monthly Expenses</h3>
+                        <h2 id="monthlyExpense">₹0.00</h2>
+                    </div>
+
+                    <div class="monthly-card">
+                        <h3>Monthly Savings</h3>
+                        <h2 id="monthlySavings">₹0.00</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
+```

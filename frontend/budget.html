@@ -1,0 +1,190 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker - Monthly Budget</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Expense Tracker</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="monthly-summary.html">
+                <span>▤</span> Monthly Summary
+            </a>
+
+            <a href="analytics.html">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="budget.html" class="active">
+                <span>₹</span> Monthly Budget
+            </a>
+
+            <a href="add-transaction.html">
+                <span>＋</span> Add Transaction
+            </a>
+
+            <a href="transactions.html">
+                <span>☷</span> Transaction History
+            </a>
+
+            <a href="search.html">
+                <span>⌕</span> Search & Filter
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <span class="user-icon">👤</span>
+                <span id="sidebarUserName">User</span>
+            </div>
+
+            <button id="sidebarLogout" type="button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Monthly Budget</h1>
+                <p>Plan your monthly spending and manage your money smartly.</p>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <!-- BUDGET FORM -->
+            <section class="monthly-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Set Your Monthly Budget</h2>
+                        <p>Choose a month and set your spending limit.</p>
+                    </div>
+                </div>
+
+                <div class="budget-form">
+
+                    <div class="month-selector">
+                        <label for="budgetMonth">Select Month</label>
+                        <input type="month" id="budgetMonth" required>
+                    </div>
+
+                    <div class="month-selector">
+                        <label for="budgetAmount">Budget Amount (₹)</label>
+                        <input
+                                type="number"
+                                id="budgetAmount"
+                                placeholder="Enter budget amount"
+                                min="1"
+                                step="0.01"
+                                required
+                        >
+                    </div>
+
+                    <button type="button" id="saveBudgetBtn" class="primary-btn">
+                        Save Budget
+                    </button>
+
+                    <p id="budgetMessage"></p>
+
+                </div>
+
+            </section>
+
+            <!-- BUDGET SUMMARY -->
+            <section class="monthly-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Budget Overview</h2>
+                        <p>Track your spending and remaining budget.</p>
+                    </div>
+
+                    <button type="button" id="viewBudgetBtn" class="primary-btn">
+                        View Summary
+                    </button>
+                </div>
+
+                <div class="monthly-cards">
+
+                    <div class="monthly-card">
+                        <h3>Total Budget</h3>
+                        <h2 id="totalBudget">₹0.00</h2>
+                    </div>
+
+                    <div class="monthly-card">
+                        <h3>Amount Spent</h3>
+                        <h2 id="budgetSpent">₹0.00</h2>
+                    </div>
+
+                    <div class="monthly-card">
+                        <h3>Remaining Budget</h3>
+                        <h2 id="budgetRemaining">₹0.00</h2>
+                    </div>
+
+                </div>
+
+                <!-- PROGRESS -->
+                <div class="budget-progress-section">
+
+                    <div class="budget-progress-heading">
+                        <h3>Budget Usage</h3>
+                        <span id="budgetPercentage">0%</span>
+                    </div>
+
+                    <div class="budget-progress-track">
+                        <div
+                                id="budgetProgressBar"
+                                class="budget-progress-fill">
+                        </div>
+                    </div>
+
+                    <h3 id="budgetStatus">
+                        Set a budget to view your status.
+                    </h3>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/budget.js"></script>
+
+</body>
+</html>```

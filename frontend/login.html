@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #312e81, #7565d9, #c4b5fd);
+            display: grid;
+            grid-template-columns: 1fr;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #5546bd;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #888888;
+            font-size: 14px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            color: #25213d;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #888888;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #39354e;
+            margin-bottom: 9px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dedbea;
+            border-radius: 9px;
+            background: #faf9ff;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6955d9;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #6251ce;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #4335a4;
+        }
+
+        /* LOGIN MESSAGE */
+        #loginMessage {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 18px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777777;
+        }
+
+        .register-link a {
+            color: #6251ce;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+
+            .logo h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>Personal Expense Tracker</h1>
+        <p>Take control of your money</p>
+    </div>
+
+    <div class="heading">
+        <h2>Welcome Back!</h2>
+        <p>Login to your account</p>
+    </div>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+            >
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p id="loginMessage"></p>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </div>
+
+</div>
+<script src="js/login.js?v=2"></script>
+
+</body>
+</html>

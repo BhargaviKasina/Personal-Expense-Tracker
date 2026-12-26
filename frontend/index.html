@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker - Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Expense Tracker</h2>
+        </div>
+
+        <!-- SIDEBAR MENU -->
+        <nav class="sidebar-menu">
+
+            <a href="index.html" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="monthly-summary.html">
+                <span>▤</span> Monthly Summary
+            </a>
+
+            <a href="analytics.html">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="budget.html">
+                <span>₹</span> Monthly Budget
+            </a>
+
+            <a href="add-transaction.html">
+                <span>＋</span> Add Transaction
+            </a>
+
+            <a href="transactions.html">
+                <span>☷</span> Transaction History
+            </a>
+
+            <a href="search.html">
+                <span>⌕</span> Search & Filter
+            </a>
+
+        </nav>
+
+        <!-- USER PROFILE AND LOGOUT -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <span class="user-icon">👤</span>
+                <span id="sidebarUserName">User</span>
+            </div>
+
+            <button id="sidebarLogout" type="button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+        <header class="page-header">
+
+            <div>
+                <h1>Dashboard</h1>
+
+                <p id="welcomeMessage">
+                    Welcome to your Expense Tracker!
+                </p>
+            </div>
+
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <h3>Total Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+                <p>Your available balance</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Income</h3>
+                <h2 id="income">₹0.00</h2>
+                <p>Your total income</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Expenses</h3>
+                <h2 id="expense">₹0.00</h2>
+                <p>Your total spending</p>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD INFORMATION -->
+        <section class="dashboard-welcome">
+
+            <h2>Manage Your Money Smartly</h2>
+
+            <p>
+                Track your income and expenses, view your monthly summary,
+                analyse your spending habits, and manage all your transactions
+                from one place.
+            </p>
+
+            <a href="add-transaction.html" class="primary-btn">
+                + Add New Transaction
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

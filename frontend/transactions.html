@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker - Transaction History</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Expense Tracker</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="monthly-summary.html">
+                <span>▤</span> Monthly Summary
+            </a>
+
+            <a href="analytics.html">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="budget.html">
+                <span>₹</span> Monthly Budget
+            </a>
+
+            <a href="add-transaction.html">
+                <span>＋</span> Add Transaction
+            </a>
+
+            <a href="transactions.html" class="active">
+                <span>☷</span> Transaction History
+            </a>
+
+            <a href="search.html">
+                <span>⌕</span> Search & Filter
+            </a>
+
+        </nav>
+
+        <!-- USER AND LOGOUT -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <span class="user-icon">👤</span>
+                <span id="sidebarUserName">User</span>
+            </div>
+
+            <button id="sidebarLogout" type="button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <h1>Transaction History</h1>
+
+            <p>
+                View and manage all your income and expense records.
+            </p>
+
+        </header>
+
+        <div class="container">
+
+            <section class="transactions-section">
+
+                <!-- SECTION HEADING -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>All Transactions</h2>
+
+                        <p>
+                            Your complete transaction records.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- TRANSACTION TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading transactions...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
