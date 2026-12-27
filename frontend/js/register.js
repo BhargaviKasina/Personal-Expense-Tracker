@@ -45,7 +45,7 @@ async function checkEmail() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/auth/check-email?email=" +
+            "https://personal-expense-tracker-mqiq.onrender.com/api/auth/check-email?email=" +
             encodeURIComponent(email)
         );
 
@@ -123,7 +123,7 @@ registerForm.addEventListener("submit", async function(event) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/auth/register",
+            "https://personal-expense-tracker-mqiq.onrender.com/api/auth/register",
             {
                 method: "POST",
                 headers: {

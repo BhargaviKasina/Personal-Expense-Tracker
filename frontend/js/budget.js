@@ -1,5 +1,5 @@
 
-const BUDGET_API = "http://localhost:8080/api/budgets";
+const BUDGET_API = "https://personal-expense-tracker-mqiq.onrender.com/api/budgets";
 const BUDGET_USER_ID = localStorage.getItem("userId");
 
 // HTML ELEMENTS

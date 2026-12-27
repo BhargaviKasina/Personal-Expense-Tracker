@@ -3,7 +3,7 @@
 // SEARCH & FILTER TRANSACTIONS
 // =========================================
 
-const API_URL = "http://localhost:8080/api/expenses";
+const API_URL = "https://personal-expense-tracker-mqiq.onrender.com/api/expenses";
 
 const USER_ID = localStorage.getItem("userId");
 
