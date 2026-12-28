@@ -83,14 +83,14 @@ toastStyle.textContent = `
 document.head.appendChild(toastStyle);
 
 // =================================
-// 3. CUSTOM DELETE CONFIRMATION MODAL
+// 3. CUSTOM CONFIRMATION MODAL
 // =================================
 
-function showDeleteConfirmation() {
+function showConfirmation(title, message, confirmText) {
 
     return new Promise(function (resolve) {
 
-        const oldModal = document.getElementById("deleteConfirmModal");
+        const oldModal = document.getElementById("confirmationModal");
 
         if (oldModal) {
             oldModal.remove();
@@ -98,12 +98,12 @@ function showDeleteConfirmation() {
 
         const modal = document.createElement("div");
 
-        modal.id = "deleteConfirmModal";
+        modal.id = "confirmationModal";
 
         modal.style.cssText = `
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0,0.5);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -123,15 +123,14 @@ function showDeleteConfirmation() {
         `;
 
         const heading = document.createElement("h3");
-        heading.textContent = "Confirm Delete";
+        heading.textContent = title;
 
-        const message = document.createElement("p");
-        message.textContent =
-            "Are you sure you want to delete this transaction?";
+        const messageText = document.createElement("p");
+        messageText.textContent = message;
 
         const confirmButton = document.createElement("button");
 
-        confirmButton.textContent = "Yes, Delete";
+        confirmButton.textContent = confirmText;
 
         confirmButton.style.cssText = `
             background: #dc3545;
@@ -158,7 +157,7 @@ function showDeleteConfirmation() {
         `;
 
         box.appendChild(heading);
-        box.appendChild(message);
+        box.appendChild(messageText);
         box.appendChild(confirmButton);
         box.appendChild(cancelButton);
 
@@ -186,16 +185,24 @@ function showDeleteConfirmation() {
 // 4. LOGOUT
 // =================================
 
-function logout() {
+async function logout() {
 
-    if (confirm("Are you sure you want to logout?")) {
+    const confirmed = await showConfirmation(
+        "Confirm Logout",
+        "Are you sure you want to logout?",
+        "Yes, Logout"
+    );
 
-        localStorage.removeItem("userId");
-        localStorage.removeItem("userName");
-        sessionStorage.removeItem("editingTransaction");
-
-        window.location.href = "login.html";
+    if (!confirmed) {
+        return;
     }
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    sessionStorage.removeItem("editingTransaction");
+
+    window.location.href = "login.html";
 }
 
 const logoutBtn = document.getElementById("logoutBtn");
@@ -1036,7 +1043,11 @@ if (selectedMonthInput) {
 
 async function deleteTransaction(id) {
 
-    const confirmed = await showDeleteConfirmation();
+    const confirmed = await showConfirmation(
+        "Confirm Delete",
+        "Are you sure you want to delete this transaction?",
+        "Yes, Delete"
+    );
 
     if (!confirmed) {
         return;
