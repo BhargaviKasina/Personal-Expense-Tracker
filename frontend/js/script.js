@@ -24,7 +24,79 @@ if (sidebarUserName && USER_NAME) {
     sidebarUserName.textContent = USER_NAME;
 }
 
-// Logout
+// =================================
+// 2. SUCCESS AND ERROR NOTIFICATIONS
+// =================================
+
+function showToast(message, type = "success") {
+
+    const oldToast = document.getElementById("successToast");
+
+    if (oldToast) {
+        oldToast.remove();
+    }
+
+    const toast = document.createElement("div");
+
+    toast.id = "successToast";
+    toast.textContent = message;
+
+    toast.style.cssText = `
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        padding: 15px 24px;
+        background: ${type === "success" ? "#198754" : "#dc3545"};
+        color: white;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        z-index: 999999;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        animation: toastSlideIn 0.3s ease;
+    `;
+
+    document.body.appendChild(toast);
+
+    setTimeout(function () {
+        toast.remove();
+    }, 3000);
+}
+
+// Toast animation
+const toastStyle = document.createElement("style");
+
+toastStyle.textContent = `
+    @keyframes toastSlideIn {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+`;
+
+document.head.appendChild(toastStyle);
+
+// =================================
+// 3. LOGOUT
+// =================================
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        localStorage.removeItem("userId");
+        localStorage.removeItem("userName");
+        sessionStorage.removeItem("editingTransaction");
+
+        window.location.href = "login.html";
+    }
+}
+
 const logoutBtn = document.getElementById("logoutBtn");
 const sidebarLogout = document.getElementById("sidebarLogout");
 
@@ -36,18 +108,9 @@ if (sidebarLogout) {
     sidebarLogout.addEventListener("click", logout);
 }
 
-function logout() {
-    if (confirm("Are you sure you want to logout?")) {
-        localStorage.removeItem("userId");
-        localStorage.removeItem("userName");
-        sessionStorage.removeItem("editingTransaction");
-        window.location.href = "login.html";
-    }
-}
-
 
 // =================================
-// 2. GET PAGE ELEMENTS
+// 4. GET PAGE ELEMENTS
 // =================================
 
 const transactionForm = document.getElementById("transactionForm");
@@ -90,7 +153,7 @@ const filterResult = document.getElementById("filterResult");
 
 
 // =================================
-// 3. VARIABLES
+// 5. VARIABLES
 // =================================
 
 let transactions = [];
@@ -109,10 +172,11 @@ if (expenseChartCanvas && expenseChartCanvas.parentElement) {
 
 
 // =================================
-// 4. DATE FUNCTIONS
+// 6. DATE FUNCTIONS
 // =================================
 
 function getTodayDate() {
+
     const today = new Date();
 
     const year = today.getFullYear();
@@ -136,11 +200,13 @@ if (selectedMonthInput && !selectedMonthInput.value) {
 
 
 // =================================
-// 5. LOAD TRANSACTIONS FROM BACKEND
+// 7. LOAD TRANSACTIONS FROM BACKEND
 // =================================
 
 async function loadTransactions() {
+
     try {
+
         const response = await fetch(
             `${API_URL}?userId=${encodeURIComponent(USER_ID)}`
         );
@@ -160,14 +226,16 @@ async function loadTransactions() {
         loadPendingEdit();
 
     } catch (error) {
+
         console.error(error);
-        alert("Cannot connect to backend or load expenses.");
+
+        showToast("Cannot connect to backend or load expenses.", "error");
     }
 }
 
 
 // =================================
-// 6. ADD OR UPDATE TRANSACTION
+// 8. ADD OR UPDATE TRANSACTION
 // =================================
 
 if (transactionForm) {
@@ -190,7 +258,8 @@ if (transactionForm) {
             transaction.amount <= 0 ||
             !transaction.date
         ) {
-            alert("Please enter valid details.");
+
+            showToast("Please enter valid details.", "error");
             return;
         }
 
@@ -217,7 +286,7 @@ if (transactionForm) {
                 throw new Error("Unable to save transaction");
             }
 
-            alert(
+            showToast(
                 isEditing
                     ? "Transaction updated successfully!"
                     : "Transaction added successfully!"
@@ -244,15 +313,17 @@ if (transactionForm) {
             await loadTransactions();
 
         } catch (error) {
+
             console.error(error);
-            alert("Could not save transaction.");
+
+            showToast("Could not save transaction.", "error");
         }
     });
 }
 
 
 // =================================
-// 7. CANCEL EDIT BUTTON
+// 9. CANCEL EDIT BUTTON
 // =================================
 
 if (transactionForm) {
@@ -289,7 +360,7 @@ if (transactionForm) {
 
 
 // =================================
-// 8. DISPLAY TRANSACTIONS
+// 10. DISPLAY TRANSACTIONS
 // =================================
 
 function displayTransactions() {
@@ -327,14 +398,12 @@ function displayTransactions() {
             amount.includes(searchText) ||
             date.includes(searchText);
 
-        // All Types / Income / Expense
         const matchesType =
             !selectedType ||
             selectedType === "all" ||
             selectedType === "all types" ||
             type === selectedType;
 
-        // All Categories / Food / Travel / Shopping etc.
         const matchesCategory =
             !selectedCategory ||
             selectedCategory === "all" ||
@@ -344,13 +413,12 @@ function displayTransactions() {
         return matchesSearch && matchesType && matchesCategory;
     });
 
-    // Result count
     if (filterResult) {
+
         filterResult.textContent =
             `Showing ${filteredTransactions.length} of ${transactions.length} transactions`;
     }
 
-    // No results
     if (filteredTransactions.length === 0) {
 
         const row = document.createElement("tr");
@@ -367,7 +435,6 @@ function displayTransactions() {
         return;
     }
 
-    // Display transactions
     filteredTransactions.forEach(function (transaction) {
 
         const row = document.createElement("tr");
@@ -382,6 +449,7 @@ function displayTransactions() {
         typeCell.textContent = transaction.type;
 
         const amountCell = document.createElement("td");
+
         amountCell.textContent =
             "₹" + Number(transaction.amount).toFixed(2);
 
@@ -426,10 +494,11 @@ function displayTransactions() {
 
 
 // =================================
-// 9. SEARCH TRANSACTIONS
+// 11. SEARCH TRANSACTIONS
 // =================================
 
 if (searchTransaction) {
+
     searchTransaction.addEventListener("input", function () {
         displayTransactions();
     });
@@ -437,10 +506,11 @@ if (searchTransaction) {
 
 
 // =================================
-// 10. FILTER BY TYPE
+// 12. FILTER BY TYPE
 // =================================
 
 if (filterType) {
+
     filterType.addEventListener("change", function () {
         displayTransactions();
     });
@@ -448,10 +518,11 @@ if (filterType) {
 
 
 // =================================
-// 11. FILTER BY CATEGORY
+// 13. FILTER BY CATEGORY
 // =================================
 
 if (filterCategory) {
+
     filterCategory.addEventListener("change", function () {
         displayTransactions();
     });
@@ -459,7 +530,7 @@ if (filterCategory) {
 
 
 // =================================
-// 12. RESET FILTERS
+// 14. RESET FILTERS
 // =================================
 
 if (resetFilters) {
@@ -484,7 +555,7 @@ if (resetFilters) {
 
 
 // =================================
-// 13. EDIT TRANSACTION
+// 15. EDIT TRANSACTION
 // =================================
 
 function editTransaction(transaction) {
@@ -524,7 +595,7 @@ function editTransaction(transaction) {
 
 
 // =================================
-// 14. LOAD PENDING EDIT
+// 16. LOAD PENDING EDIT
 // =================================
 
 function loadPendingEdit() {
@@ -549,6 +620,7 @@ function loadPendingEdit() {
         });
 
         if (!matchingTransaction) {
+
             sessionStorage.removeItem("editingTransaction");
             return;
         }
@@ -565,7 +637,7 @@ function loadPendingEdit() {
 
 
 // =================================
-// 15. UPDATE MAIN DASHBOARD
+// 17. UPDATE MAIN DASHBOARD
 // =================================
 
 function updateDashboard() {
@@ -599,7 +671,7 @@ function updateDashboard() {
 
 
 // =================================
-// 16. UPDATE MONTHLY SUMMARY
+// 18. UPDATE MONTHLY SUMMARY
 // =================================
 
 function updateMonthlySummary() {
@@ -651,7 +723,7 @@ function updateMonthlySummary() {
 
 
 // =================================
-// 17. CATEGORY BREAKDOWN
+// 19. CATEGORY BREAKDOWN
 // =================================
 
 function updateCategoryBreakdown() {
@@ -739,7 +811,7 @@ function updateCategoryBreakdown() {
 
 
 // =================================
-// 18. UPDATE EXPENSE PIE CHART
+// 20. UPDATE EXPENSE PIE CHART
 // =================================
 
 function updateExpenseChart() {
@@ -851,7 +923,7 @@ function updateExpenseChart() {
 
 
 // =================================
-// 19. CHANGE SELECTED MONTH
+// 21. CHANGE SELECTED MONTH
 // =================================
 
 if (selectedMonthInput) {
@@ -867,7 +939,7 @@ if (selectedMonthInput) {
 
 
 // =================================
-// 20. DELETE TRANSACTION
+// 22. DELETE TRANSACTION
 // =================================
 
 async function deleteTransaction(id) {
@@ -889,20 +961,21 @@ async function deleteTransaction(id) {
             throw new Error("Failed to delete transaction");
         }
 
-        alert("Transaction deleted successfully!");
+        showToast("Transaction deleted successfully!");
 
         await loadTransactions();
 
     } catch (error) {
 
         console.error(error);
-        alert("Could not delete transaction.");
+
+        showToast("Could not delete transaction.", "error");
     }
 }
 
 
 // =================================
-// 21. LOAD DATA WHEN PAGE OPENS
+// 23. LOAD DATA WHEN PAGE OPENS
 // =================================
 
 if (USER_ID) {
