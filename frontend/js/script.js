@@ -64,6 +64,7 @@ function showToast(message, type = "success") {
 }
 
 // Toast animation
+
 const toastStyle = document.createElement("style");
 
 toastStyle.textContent = `
@@ -82,7 +83,107 @@ toastStyle.textContent = `
 document.head.appendChild(toastStyle);
 
 // =================================
-// 3. LOGOUT
+// 3. CUSTOM DELETE CONFIRMATION MODAL
+// =================================
+
+function showDeleteConfirmation() {
+
+    return new Promise(function (resolve) {
+
+        const oldModal = document.getElementById("deleteConfirmModal");
+
+        if (oldModal) {
+            oldModal.remove();
+        }
+
+        const modal = document.createElement("div");
+
+        modal.id = "deleteConfirmModal";
+
+        modal.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000000;
+        `;
+
+        const box = document.createElement("div");
+
+        box.style.cssText = `
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        `;
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Confirm Delete";
+
+        const message = document.createElement("p");
+        message.textContent =
+            "Are you sure you want to delete this transaction?";
+
+        const confirmButton = document.createElement("button");
+
+        confirmButton.textContent = "Yes, Delete";
+
+        confirmButton.style.cssText = `
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+        `;
+
+        const cancelButton = document.createElement("button");
+
+        cancelButton.textContent = "Cancel";
+
+        cancelButton.style.cssText = `
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+        `;
+
+        box.appendChild(heading);
+        box.appendChild(message);
+        box.appendChild(confirmButton);
+        box.appendChild(cancelButton);
+
+        modal.appendChild(box);
+
+        document.body.appendChild(modal);
+
+        confirmButton.addEventListener("click", function () {
+
+            modal.remove();
+            resolve(true);
+
+        });
+
+        cancelButton.addEventListener("click", function () {
+
+            modal.remove();
+            resolve(false);
+
+        });
+    });
+}
+
+// =================================
+// 4. LOGOUT
 // =================================
 
 function logout() {
@@ -108,9 +209,8 @@ if (sidebarLogout) {
     sidebarLogout.addEventListener("click", logout);
 }
 
-
 // =================================
-// 4. GET PAGE ELEMENTS
+// 5. GET PAGE ELEMENTS
 // =================================
 
 const transactionForm = document.getElementById("transactionForm");
@@ -126,11 +226,13 @@ const submitButton = transactionForm
     : null;
 
 // Dashboard
+
 const balanceElement = document.getElementById("balance");
 const incomeElement = document.getElementById("income");
 const expenseElement = document.getElementById("expense");
 
 // Monthly summary
+
 const selectedMonthInput = document.getElementById("selectedMonth");
 
 const monthlyIncomeElement = document.getElementById("monthlyIncome");
@@ -138,22 +240,24 @@ const monthlyExpenseElement = document.getElementById("monthlyExpense");
 const monthlySavingsElement = document.getElementById("monthlySavings");
 
 // Analytics
+
 const categoryBreakdown = document.getElementById("categoryBreakdown");
 const expenseChartCanvas = document.getElementById("expenseChart");
 
 // Transactions
+
 const transactionList = document.getElementById("transactionList");
 
 // Search and filters
+
 const searchTransaction = document.getElementById("searchTransaction");
 const filterType = document.getElementById("filterType");
 const filterCategory = document.getElementById("filterCategory");
 const resetFilters = document.getElementById("resetFilters");
 const filterResult = document.getElementById("filterResult");
 
-
 // =================================
-// 5. VARIABLES
+// 6. VARIABLES
 // =================================
 
 let transactions = [];
@@ -170,9 +274,8 @@ if (expenseChartCanvas && expenseChartCanvas.parentElement) {
     expenseChartCanvas.parentElement.appendChild(chartMessage);
 }
 
-
 // =================================
-// 6. DATE FUNCTIONS
+// 7. DATE FUNCTIONS
 // =================================
 
 function getTodayDate() {
@@ -198,9 +301,8 @@ if (selectedMonthInput && !selectedMonthInput.value) {
     selectedMonthInput.value = getCurrentMonth();
 }
 
-
 // =================================
-// 7. LOAD TRANSACTIONS FROM BACKEND
+// 8. LOAD TRANSACTIONS FROM BACKEND
 // =================================
 
 async function loadTransactions() {
@@ -229,13 +331,15 @@ async function loadTransactions() {
 
         console.error(error);
 
-        showToast("Cannot connect to backend or load expenses.", "error");
+        showToast(
+            "Cannot connect to backend or load expenses.",
+            "error"
+        );
     }
 }
 
-
 // =================================
-// 8. ADD OR UPDATE TRANSACTION
+// 9. ADD OR UPDATE TRANSACTION
 // =================================
 
 if (transactionForm) {
@@ -321,9 +425,8 @@ if (transactionForm) {
     });
 }
 
-
 // =================================
-// 9. CANCEL EDIT BUTTON
+// 10. CANCEL EDIT BUTTON
 // =================================
 
 if (transactionForm) {
@@ -358,9 +461,8 @@ if (transactionForm) {
     });
 }
 
-
 // =================================
-// 10. DISPLAY TRANSACTIONS
+// 11. DISPLAY TRANSACTIONS
 // =================================
 
 function displayTransactions() {
@@ -459,6 +561,7 @@ function displayTransactions() {
         const actionCell = document.createElement("td");
 
         // Edit button
+
         const editButton = document.createElement("button");
 
         editButton.textContent = "Edit";
@@ -469,6 +572,7 @@ function displayTransactions() {
         });
 
         // Delete button
+
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
@@ -492,9 +596,8 @@ function displayTransactions() {
     });
 }
 
-
 // =================================
-// 11. SEARCH TRANSACTIONS
+// 12. SEARCH TRANSACTIONS
 // =================================
 
 if (searchTransaction) {
@@ -504,9 +607,8 @@ if (searchTransaction) {
     });
 }
 
-
 // =================================
-// 12. FILTER BY TYPE
+// 13. FILTER BY TYPE
 // =================================
 
 if (filterType) {
@@ -516,9 +618,8 @@ if (filterType) {
     });
 }
 
-
 // =================================
-// 13. FILTER BY CATEGORY
+// 14. FILTER BY CATEGORY
 // =================================
 
 if (filterCategory) {
@@ -528,9 +629,8 @@ if (filterCategory) {
     });
 }
 
-
 // =================================
-// 14. RESET FILTERS
+// 15. RESET FILTERS
 // =================================
 
 if (resetFilters) {
@@ -553,9 +653,8 @@ if (resetFilters) {
     });
 }
 
-
 // =================================
-// 15. EDIT TRANSACTION
+// 16. EDIT TRANSACTION
 // =================================
 
 function editTransaction(transaction) {
@@ -593,9 +692,8 @@ function editTransaction(transaction) {
     });
 }
 
-
 // =================================
-// 16. LOAD PENDING EDIT
+// 17. LOAD PENDING EDIT
 // =================================
 
 function loadPendingEdit() {
@@ -635,9 +733,8 @@ function loadPendingEdit() {
     }
 }
 
-
 // =================================
-// 17. UPDATE MAIN DASHBOARD
+// 18. UPDATE MAIN DASHBOARD
 // =================================
 
 function updateDashboard() {
@@ -669,9 +766,8 @@ function updateDashboard() {
     }
 }
 
-
 // =================================
-// 18. UPDATE MONTHLY SUMMARY
+// 19. UPDATE MONTHLY SUMMARY
 // =================================
 
 function updateMonthlySummary() {
@@ -721,9 +817,8 @@ function updateMonthlySummary() {
     }
 }
 
-
 // =================================
-// 19. CATEGORY BREAKDOWN
+// 20. CATEGORY BREAKDOWN
 // =================================
 
 function updateCategoryBreakdown() {
@@ -809,9 +904,8 @@ function updateCategoryBreakdown() {
     });
 }
 
-
 // =================================
-// 20. UPDATE EXPENSE PIE CHART
+// 21. UPDATE EXPENSE PIE CHART
 // =================================
 
 function updateExpenseChart() {
@@ -921,9 +1015,8 @@ function updateExpenseChart() {
     });
 }
 
-
 // =================================
-// 21. CHANGE SELECTED MONTH
+// 22. CHANGE SELECTED MONTH
 // =================================
 
 if (selectedMonthInput) {
@@ -937,14 +1030,15 @@ if (selectedMonthInput) {
     });
 }
 
-
 // =================================
-// 22. DELETE TRANSACTION
+// 23. DELETE TRANSACTION
 // =================================
 
 async function deleteTransaction(id) {
 
-    if (!confirm("Are you sure you want to delete this transaction?")) {
+    const confirmed = await showDeleteConfirmation();
+
+    if (!confirmed) {
         return;
     }
 
@@ -973,9 +1067,8 @@ async function deleteTransaction(id) {
     }
 }
 
-
 // =================================
-// 23. LOAD DATA WHEN PAGE OPENS
+// 24. LOAD DATA WHEN PAGE OPENS
 // =================================
 
 if (USER_ID) {
