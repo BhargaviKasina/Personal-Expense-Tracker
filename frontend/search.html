@@ -5,9 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-   <title>Personal Expense Tracker</title>
-
+    <title>Personal Expense Tracker</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -15,7 +13,6 @@
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="sidebar-brand">
@@ -23,35 +20,41 @@
         </div>
 
         <nav class="sidebar-menu">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="add-transaction.html">Add Transaction</a>
-            <a href="transactions.html">Transactions</a>
-            <a href="budget.html">Monthly Budget</a>
-            <a href="analytics.html">Analytics</a>
-            <a href="search.html" class="active">Search & Filter</a>
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="monthly-summary.html"><span>▤</span> Monthly Summary</a>
+            <a href="analytics.html"><span>▥</span> Analytics</a>
+            <a href="budget.html"><span>₹</span> Monthly Budget</a>
+            <a href="add-transaction.html"><span>＋</span> Add Transaction</a>
+            <a href="transactions.html"><span>☷</span> Transaction History</a>
+            <a href="search.html" class="active"><span>⌕</span> Search & Filter</a>
         </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <span class="user-icon">👤</span>
+                <span id="sidebarUserName">User</span>
+            </div>
+
+            <button id="sidebarLogout" type="button">↪ Logout</button>
+        </div>
 
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <header class="topbar">
+        <header class="page-header">
             <h1>Search & Filter Transactions</h1>
+            <p>Find and manage your transactions easily.</p>
         </header>
 
         <section class="content-section">
 
-            <!-- SEARCH AND FILTER -->
             <div class="form-container">
 
                 <div class="form-group">
                     <label for="searchTransaction">Search Description</label>
-                    <input
-                            type="text"
-                            id="searchTransaction"
-                            placeholder="Search transactions..."
-                    >
+                    <input type="text" id="searchTransaction"
+                           placeholder="Search transactions...">
                 </div>
 
                 <div class="form-group">
@@ -85,45 +88,51 @@
 
             </div>
 
-            <!-- RESULT COUNT -->
             <p id="filterResult">Loading transactions...</p>
 
-            <!-- TRANSACTION TABLE -->
             <div class="table-container">
-
                 <table>
                     <thead>
-                    <tr>
-                        <th>Description</th>
-                        <th>Category</th>
-                        <th>Type</th>
-                        <th>Amount</th>
-                        <th>Date</th>
-                        <th>Actions</th>
-                    </tr>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
                     </thead>
 
                     <tbody id="transactionList">
-                    <tr>
-                        <td colspan="6">Loading transactions...</td>
-                    </tr>
+                        <tr>
+                            <td colspan="6">Loading transactions...</td>
+                        </tr>
                     </tbody>
-
                 </table>
-
             </div>
 
         </section>
 
     </main>
-    </section>
-
-    </main>
 
 </div>
 
-<!-- JAVASCRIPT FILE -->
 <script src="js/search.js"></script>
+
+<script>
+    const userName = localStorage.getItem("userName");
+    const userNameElement = document.getElementById("sidebarUserName");
+
+    if (userName && userNameElement) {
+        userNameElement.textContent = userName;
+    }
+
+    document.getElementById("sidebarLogout").addEventListener("click", function () {
+        localStorage.removeItem("userId");
+        localStorage.removeItem("userName");
+        window.location.href = "login.html";
+    });
+</script>
 
 </body>
 </html>
