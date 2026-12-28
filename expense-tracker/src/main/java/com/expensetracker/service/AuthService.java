@@ -10,6 +10,8 @@ import com.expensetracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import java.util.Locale;
+
 @Service
 public class AuthService {
 
@@ -22,23 +24,34 @@ public class AuthService {
         this.userRepository = userRepository;
     }
 
+    // Normalize email
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
     // Check whether email already exists
     public boolean isEmailRegistered(String email) {
-        return userRepository.existsByEmail(email.trim());
+        return userRepository.existsByEmailIgnoreCase(
+                normalizeEmail(email)
+        );
     }
 
     // User Registration
     public String register(RegisterRequest request) {
 
-        if (isEmailRegistered(request.getEmail())) {
+        String email = normalizeEmail(request.getEmail());
+
+        if (isEmailRegistered(email)) {
             throw new RuntimeException("Email already registered!");
         }
 
         User user = new User();
 
-        user.setName(request.getName());
-        user.setEmail(request.getEmail().trim());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setName(request.getName().trim());
+        user.setEmail(email);
+        user.setPassword(
+                passwordEncoder.encode(request.getPassword())
+        );
 
         userRepository.save(user);
 
@@ -48,16 +61,22 @@ public class AuthService {
     // User Login
     public LoginResponse login(LoginRequest request) {
 
-        User user = userRepository.findByEmail(request.getEmail())
+        String email = normalizeEmail(request.getEmail());
+
+        User user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() ->
-                        new RuntimeException("Invalid email or password!")
+                        new RuntimeException(
+                                "Invalid email or password!"
+                        )
                 );
 
         if (!passwordEncoder.matches(
                 request.getPassword(),
                 user.getPassword())) {
 
-            throw new RuntimeException("Invalid email or password!");
+            throw new RuntimeException(
+                    "Invalid email or password!"
+            );
         }
 
         return new LoginResponse(
